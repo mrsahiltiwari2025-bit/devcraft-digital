@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: "Manrope", Arial, sans-serif;
+
+  --bg: #f8f7f4;
+  --surface: #efeee9;
+  --text: #20211f;
+  --muted: #62645f;
+  --border: #d9d9d2;
+  --accent: #244cda;
+  --button-text: #ffffff;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #151615;
+  --surface: #20211f;
+  --text: #f2f1ec;
+  --muted: #a7aaa4;
+  --border: #373934;
+  --accent: #8da5ff;
+  --button-text: #151615;
+
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
