@@ -96,11 +96,6 @@ function App() {
 
       <main>
         <section className="hero container" id="home">
-          <div className="eyebrow">
-            <span className="status-dot"></span>
-            Independent development studio
-          </div>
-
           <h1>
             Websites that work
             <br />
@@ -347,54 +342,56 @@ ${data.get("message")}`,
       </main>
 
       <footer className="footer">
-        <div className="section-container">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <h2>DevCraft Digital.</h2>
+        <center>
+          <div className="section-container">
+            <div className="footer-grid">
+              <div className="footer-brand">
+                <h2>DevCraft Digital.</h2>
+                <p>
+                  Building modern websites and digital experiences for growing
+                  businesses.
+                </p>
+              </div>
+
+              <div className="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#work">Our Work</a>
+                <a href="#process">Our Process</a>
+                <a href="#contact">Contact</a>
+              </div>
+
+              <div className="footer-links">
+                <h3>Services</h3>
+                <a href="#services">Web Development</a>
+                <a href="#services">React Development</a>
+                <a href="#services">MERN Stack</a>
+                <a href="#services">Dashboard Development</a>
+              </div>
+
+              <div className="footer-links">
+                <h3>Get in Touch</h3>
+                <a href="mailto:mrsahiltiwari@gmail.com">Email Us</a>
+                <a
+                  href="https://github.com/mrsahiltiwari2025-bit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <div className="footer-bottom">
               <p>
-                Building modern websites and digital experiences for growing
-                businesses.
+                © {new Date().getFullYear()} DevCraft Digital. All rights
+                reserved.
               </p>
-            </div>
-
-            <div className="footer-links">
-              <h3>Quick Links</h3>
-              <a href="#home">Home</a>
-              <a href="#services">Services</a>
-              <a href="#work">Our Work</a>
-              <a href="#process">Our Process</a>
-              <a href="#contact">Contact</a>
-            </div>
-
-            <div className="footer-links">
-              <h3>Services</h3>
-              <a href="#services">Web Development</a>
-              <a href="#services">React Development</a>
-              <a href="#services">MERN Stack</a>
-              <a href="#services">Dashboard Development</a>
-            </div>
-
-            <div className="footer-links">
-              <h3>Get in Touch</h3>
-              <a href="mailto:mrsahiltiwari@gmail.com">Email Us</a>
-              <a
-                href="https://github.com/mrsahiltiwari2025-bit"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
+              <p>Designed & Built by DevCraft Digital</p>
             </div>
           </div>
-
-          <div className="footer-bottom">
-            <p>
-              © {new Date().getFullYear()} DevCraft Digital. All rights
-              reserved.
-            </p>
-            <p>Designed & Built by DevCraft Digital</p>
-          </div>
-        </div>
+        </center>
       </footer>
     </div>
   );
