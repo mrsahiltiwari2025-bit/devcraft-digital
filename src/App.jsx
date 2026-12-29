@@ -30,6 +30,7 @@ function App() {
   );
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState("");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -60,6 +61,10 @@ function App() {
 
             <a href="#work" onClick={() => setMenuOpen(false)}>
               Work
+            </a>
+
+            <a href="#pricing" onClick={() => setMenuOpen(false)}>
+              Pricing
             </a>
 
             <a href="#contact" onClick={() => setMenuOpen(false)}>
@@ -97,14 +102,15 @@ function App() {
       <main>
         <section className="hero container" id="home">
           <h1>
-            Websites that work
+            Affordable websites
             <br />
-            for your business.
+            for growing businesses.
           </h1>
 
           <p className="hero-description">
-            We design and develop modern websites and web applications for
-            businesses, startups and independent brands.
+            DevCraft Digital builds fast, responsive and professional websites
+            for small businesses, startups and independent brands. Get your
+            business online with simple, reliable and affordable web solutions.
           </p>
 
           <div className="hero-actions">
@@ -201,6 +207,75 @@ function App() {
               </div>
             </div>
           </article>
+        </section>
+
+        <section className="section container" id="pricing">
+          <span className="section-label">03 / Pricing</span>
+          <h2>Affordable packages</h2>
+
+          <p className="section-description">
+            Simple pricing for your next website.
+          </p>
+
+          <div className="pricing-grid">
+            {[
+              {
+                name: "Landing Page",
+                price: "₹1,500",
+                features: [
+                  "Single page website",
+                  "Mobile responsive",
+                  "Contact section",
+                  "Free deployment",
+                ],
+              },
+              {
+                name: "Personal Portfolio",
+                price: "₹2,000",
+                features: [
+                  "Personal portfolio website",
+                  "Projects showcase",
+                  "Resume section",
+                  "Mobile responsive",
+                ],
+              },
+              {
+                name: "Business Website",
+                price: "₹3,500",
+                features: [
+                  "Up to 3 pages",
+                  "Business services section",
+                  "Contact form",
+                  "Mobile responsive",
+                ],
+              },
+            ].map((plan) => (
+              <article className="pricing-card" key={plan.name}>
+                <h3>{plan.name}</h3>
+
+                <div className="pricing-price">{plan.price}</div>
+
+                <ul>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+
+                <a
+                  href="#contact"
+                  className="primary-button"
+                  onClick={() => setSelectedPlan(plan.name)}
+                >
+                  Get Started <ArrowRight size={18} />
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <p className="section-description">
+            Starting prices. Domain and additional features are quoted
+            separately.
+          </p>
         </section>
 
         <section className="process-section" id="process">
@@ -305,16 +380,31 @@ ${data.get("message")}`,
                   required
                 />
 
-                <select name="service" required defaultValue="">
+                <select
+                  name="service"
+                  required
+                  value={selectedPlan}
+                  onChange={(e) => setSelectedPlan(e.target.value)}
+                >
                   <option value="" disabled>
                     Select Service
                   </option>
+                  <option>Landing Page</option>
+                  <option>Personal Portfolio</option>
+                  <option>Business Website</option>
                   <option>Website Development</option>
                   <option>React Development</option>
                   <option>MERN Stack Development</option>
                   <option>Dashboard Development</option>
                   <option>Other</option>
                 </select>
+
+                <textarea
+                  name="message"
+                  placeholder="Tell us about your project..."
+                  rows="5"
+                  required
+                />
 
                 <select name="budget" required defaultValue="">
                   <option value="" disabled>
@@ -326,13 +416,6 @@ ${data.get("message")}`,
                   <option>₹25,000 – ₹50,000</option>
                   <option>₹50,000+</option>
                 </select>
-
-                <textarea
-                  name="message"
-                  placeholder="Tell us about your project..."
-                  rows="5"
-                  required
-                />
 
                 <button type="submit">Send Enquiry →</button>
               </form>
